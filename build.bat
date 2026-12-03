@@ -30,6 +30,10 @@ del sources.txt
 
 echo [3/4] Copying db.properties ...
 copy /Y src\db.properties web\WEB-INF\classes\db.properties >nul
+REM save the project folder (with / slashes) so the help page can show logs\auto-setup.log
+set PROJ=%~dp0
+set PROJ=%PROJ:\=/%
+echo project.dir=%PROJ%> web\WEB-INF\classes\app.properties
 
 echo [4/4] Deploying to %CATALINA_HOME%\webapps\library ...
 REM (if Tomcat is running, Windows keeps the jars locked, so some files may not delete - that is OK)

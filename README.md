@@ -138,7 +138,25 @@ Browser ──> Filter (logged in? admin?) ──> Servlet (controller)
 
 After a form is submitted (POST), the servlet **redirects** (Post/Redirect/Get) and puts a one-time "flash" message in the session. `header.jsp` shows the message once and then removes it.
 
-## 5. First-time setup
+## 5. Quick start: one command
+
+```bat
+start.bat
+```
+
+You can also just double-click it. It runs `scripts\auto-setup.ps1`, which:
+
+1. Checks what is already installed and **skips** anything that is ready.
+2. Installs whatever is missing, with fallbacks:
+   - **JDK:** winget first. Windows shows a permission popup; click **Yes**, and the script waits up to 5 minutes. If that fails, it downloads a ZIP (Adoptium, then Microsoft).
+   - **VC++ runtime:** winget first, then the direct installer.
+   - **MySQL / Tomcat / jars:** ZIP downloads from 2–3 mirrors. Each mirror is tried with curl, BITS and WebClient, twice each.
+3. Starts MySQL and creates the database and user. It loads the tables and sample data **only on the first run**.
+4. Builds the project, starts Tomcat and opens the browser.
+
+If a step fails, the script writes the error to `logs\auto-setup.log` and **keeps going**. A summary at the end shows which steps passed and which failed.
+
+## 5b. First-time setup (manual way)
 
 Open **PowerShell** and run:
 

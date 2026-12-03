@@ -5,3 +5,5 @@ sources.txt
 .idea/
 *.iml
 .vscode/
+# setup logs
+logs/

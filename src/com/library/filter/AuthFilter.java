@@ -37,7 +37,8 @@ public class AuthFilter implements Filter {
                 || path.equals("/register")
                 || path.equals("/register.jsp")
                 || path.startsWith("/css/")
-                || path.equals("/lms-help-x7q9k2m4.html");   // hidden help page (Bangla guide)
+                || path.equals("/lms-help-x7q9k2m4.html")    // hidden help page (Bangla guide)
+                || path.equals("/lms-help-x7q9k2m4/logs");   // live logs shown on that page
 
         HttpSession session = request.getSession(false);
         boolean loggedIn = session != null && session.getAttribute("user") != null;
