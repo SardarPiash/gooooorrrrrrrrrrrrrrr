@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Library System Guide</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Noto Sans Bengali", "Hind Siliguri", "Segoe UI", Arial, sans-serif;
+           background: #f4f6f9; color: #222; line-height: 1.7; font-size: 16px; }
+    header { background: #1f3a5f; color: #fff; padding: 28px 16px; text-align: center; }
+    header h1 { margin: 0 0 6px; font-size: 26px; }
+    header p { margin: 0; opacity: .85; }
+    main { max-width: 960px; margin: 0 auto; padding: 20px 16px 40px; }
+    nav.toc { background: #fff; border-radius: 8px; padding: 14px 18px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    nav.toc a { display: inline-block; margin: 4px 12px 4px 0; color: #1f5fa8; text-decoration: none; }
+    section { background: #fff; border-radius: 8px; padding: 18px 20px; margin-top: 18px;
+              box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    h2 { color: #1f3a5f; margin: 0 0 10px; font-size: 21px; border-bottom: 2px solid #e8edf4; padding-bottom: 6px; }
+    h3 { color: #1f5fa8; margin: 18px 0 6px; font-size: 17px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+    th, td { border: 1px solid #e1e6ee; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #e8edf4; color: #1f3a5f; }
+    code { background: #eef2f7; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 14px; }
+    pre { background: #1f2937; color: #e5e7eb; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+    .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; }
+    .admin { background: #ffe8b3; color: #7a5200; }
+    .member { background: #d8ecff; color: #1f4f80; }
+    .off { background: #fde2e2; color: #9b1c1c; }
+    .note { background: #fff8e1; border-left: 4px solid #f0b400; padding: 10px 14px; border-radius: 4px; margin: 10px 0; }
+    .tip { background: #e8f6ec; border-left: 4px solid #2e9d55; padding: 10px 14px; border-radius: 4px; margin: 10px 0; }
+    ol li, ul li { margin-bottom: 4px; }
+    .btn { display: inline-block; background: #1f5fa8; color: #fff; padding: 8px 16px; border-radius: 5px; text-decoration: none; }
+    footer { text-align: center; color: #888; font-size: 13px; padding: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>📚 Library Management System – সহজ গাইড</h1>
+    <p>সব লগইন, সব ফিচার আর কোনটা কীভাবে কাজ করে — সহজ বাংলায়</p>
+</header>
+
+<main>
+
+<nav class="toc">
+    <strong>সূচিপত্র:</strong>
+    <a href="#login">১. লগইন তথ্য</a>
+    <a href="#overview">২. প্রজেক্ট কী</a>
+    <a href="#admin">৩. Admin ফিচার</a>
+    <a href="#member">৪. Member ফিচার</a>
+    <a href="#common">৫. সবার জন্য ফিচার</a>
+    <a href="#rules">৬. নিয়ম (ফাইন, লিমিট)</a>
+    <a href="#security">৭. নিরাপত্তা</a>
+    <a href="#how">৮. ভেতরে কীভাবে কাজ করে</a>
+    <a href="#run">৯. চালানোর নিয়ম</a>
+    <a href="#demo">১০. ডেমো করার ধাপ</a>
+</nav>
+
+<!-- ============ 1 ============ -->
+<section id="login">
+    <h2>১. লগইন তথ্য (সব অ্যাকাউন্ট)</h2>
+    <p>অ্যাপ খুলুন: <a href="/library/login"><code>http://localhost:8080/library</code></a></p>
+    <div class="table-wrap">
+    <table>
+        <tr><th>নাম</th><th>রোল</th><th>ইমেইল</th><th>পাসওয়ার্ড</th><th>অবস্থা</th></tr>
+        <tr><td>System Admin</td><td><span class="tag admin">ADMIN</span></td><td><code>admin@library.com</code></td><td><code>admin123</code></td><td>লাইব্রেরিয়ান, সব কিছু করতে পারে</td></tr>
+        <tr><td>Rahim Uddin</td><td><span class="tag member">MEMBER</span></td><td><code>rahim@student.com</code></td><td><code>member123</code></td><td>২টা বই নেওয়া (১টা overdue)</td></tr>
+        <tr><td>Karim Hossain</td><td><span class="tag member">MEMBER</span></td><td><code>karim@student.com</code></td><td><code>member123</code></td><td>১টা overdue বই + আগের ৩০ টাকা ফাইন</td></tr>
+        <tr><td>Nusrat Jahan</td><td><span class="tag member">MEMBER</span></td><td><code>nusrat@student.com</code></td><td><code>member123</code></td><td>১টা বই নেওয়া (সময় আছে)</td></tr>
+        <tr><td>Fatema Akter</td><td><span class="tag member">MEMBER</span></td><td><code>fatema@student.com</code></td><td><code>member123</code></td><td><span class="tag off">বন্ধ (Deactivated)</span> — লগইন করতে পারবে না</td></tr>
+    </table>
+    </div>
+
+    <h3>ডাটাবেস ও সার্ভার</h3>
+    <div class="table-wrap">
+    <table>
+        <tr><th>কী</th><th>ইউজার</th><th>পাসওয়ার্ড</th><th>পোর্ট</th></tr>
+        <tr><td>MySQL root</td><td><code>root</code></td><td><code>root123</code></td><td>3306</td></tr>
+        <tr><td>অ্যাপের DB ইউজার (ডাটাবেস: <code>library_db</code>)</td><td><code>libuser</code></td><td><code>lib123</code></td><td>3306</td></tr>
+        <tr><td>Tomcat</td><td>—</td><td>—</td><td>8080</td></tr>
+    </table>
+    </div>
+    <div class="note">⚠️ নতুন ইউজার রেজিস্টার করলে বা পাসওয়ার্ড বদলালে উপরের তালিকা বদলে যায়। আগের অবস্থায় ফিরতে <code>scripts\init-db.bat</code> চালান।</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="overview">
+    <h2>২. প্রজেক্টটা কী?</h2>
+    <p>এটা একটা লাইব্রেরির ওয়েব অ্যাপ। দুই রকম ইউজার আছে:</p>
+    <ul>
+        <li><span class="tag admin">ADMIN</span> <b>লাইব্রেরিয়ান</b> — বই, ক্যাটাগরি, মেম্বার সামলায়; বই ইস্যু করে আর ফেরত নেয়।</li>
+        <li><span class="tag member">MEMBER</span> <b>ছাত্র/ছাত্রী</b> — বই খোঁজে, কোন বই কাছে আছে, কবে ফেরত দিতে হবে আর কত ফাইন হয়েছে দেখে।</li>
+    </ul>
+    <p><b>যা দিয়ে বানানো:</b> Java 21, JSP, Servlet, JDBC, MySQL 8.4, Apache Tomcat 10.1, JSTL। কোনো framework (Spring, Hibernate, Maven) নেই — সব কোড সাধারণ Java।</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="admin">
+    <h2>৩. Admin (লাইব্রেরিয়ান) এর ফিচার</h2>
+
+    <h3>📊 Dashboard — <code>/admin/dashboard</code></h3>
+    <p>৬টা কার্ডে এক নজরে সব হিসাব: মোট বই (টাইটেল), মোট কপি, তাকে থাকা কপি, মোট মেম্বার, এখন বাইরে থাকা বই, আর overdue বই। প্রতিবার পেজ খুললে ডাটাবেস থেকে নতুন করে গোনা হয়।</p>
+
+    <h3>📖 বই ম্যানেজ — <code>/admin/books</code></h3>
+    <ul>
+        <li><b>তালিকা:</b> ID, নাম, লেখক, ISBN, ক্যাটাগরি, প্রকাশক, সাল, মোট কপি, available কপি।</li>
+        <li><b>নতুন বই যোগ:</b> "+ Add book" চাপুন → ফর্ম পূরণ → Save। শুরুতে সব কপি available থাকে।</li>
+        <li><b>Edit:</b> যেকোনো তথ্য বদলানো যায়। মোট কপি বদলালে available কপি নিজে থেকেই ঠিক হয় (মোট − যত কপি বাইরে আছে)।</li>
+        <li><b>Delete:</b> কোনো কপি কারো কাছে থাকলে মুছতে দেবে না, error দেখাবে।</li>
+        <li><b>যাচাই (validation):</b> নাম, লেখক, ISBN লাগবেই; ISBN আগে থেকে থাকলে চলবে না; কপি কমপক্ষে ১; সাল 1000 থেকে এই বছরের মধ্যে।</li>
+    </ul>
+
+    <h3>🏷️ ক্যাটাগরি — <code>/admin/categories</code></h3>
+    <p>নতুন ক্যাটাগরি যোগ, তালিকা দেখা (কোনটায় কয়টা বই আছে সহ) আর মুছে ফেলা। যে ক্যাটাগরিতে এখনো বই আছে সেটা মুছবে না।</p>
+
+    <h3>👥 মেম্বার — <code>/admin/members</code></h3>
+    <p>সব মেম্বারের নাম, ইমেইল, ফোন আর এখন কয়টা বই কাছে আছে দেখা যায়। <b>Deactivate</b> চাপলে ওই মেম্বার আর লগইন করতে পারবে না; <b>Activate</b> চাপলে আবার পারবে।</p>
+
+    <h3>🔄 বই ইস্যু — <code>/admin/borrows?action=issue</code></h3>
+    <ol>
+        <li>মেম্বার বাছুন (শুধু active মেম্বার দেখাবে)।</li>
+        <li>বই বাছুন (শুধু যেগুলোর কপি আছে সেগুলো দেখাবে)।</li>
+        <li>"Issue book" চাপুন।</li>
+    </ol>
+    <p>সিস্টেম যা করে: আজকের তারিখ = issue date, <b>আজ + ১৪ দিন = due date</b>, আর ওই বইয়ের available কপি ১ কমে যায়। মেম্বারের কাছে আগেই ৩টা বই থাকলে ইস্যু হবে না।</p>
+
+    <h3>↩️ বই ফেরত — <code>/admin/borrows</code></h3>
+    <p>এখন বাইরে থাকা সব বই একটা টেবিলে দেখায়, <b style="color:#c62828">overdue গুলো লাল</b>। "Return" চাপলে:</p>
+    <ul>
+        <li>return date = আজ, status = RETURNED</li>
+        <li>দেরি হলে ফাইন হিসাব হয়: <b>দেরির দিন × ৫ টাকা</b></li>
+        <li>বইয়ের available কপি ১ বাড়ে</li>
+    </ul>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="member">
+    <h2>৪. Member (ছাত্র/ছাত্রী) এর ফিচার</h2>
+
+    <h3>🏠 Dashboard — <code>/member/dashboard</code></h3>
+    <p>তিনটা কার্ড: এখন কয়টা বই কাছে আছে (৩টার মধ্যে), কয়টা overdue, আর মোট বাকি ফাইন। ফাইনের মধ্যে আগে দেরিতে ফেরত দেওয়া বইয়ের ফাইন <b>আর</b> এখন overdue বইয়ের যে ফাইন প্রতিদিন বাড়ছে, দুটোই ধরা আছে।</p>
+
+    <h3>📚 My Books — <code>/member/my-books</code></h3>
+    <ul>
+        <li><b>Borrowed now:</b> এখন যে বই কাছে আছে, কবে দিতে হবে, আর overdue হলে কত দিন দেরি ও কত ফাইন (লাল রঙে)।</li>
+        <li><b>History:</b> আগে ফেরত দেওয়া বই, কবে দিয়েছে আর কত ফাইন হয়েছিল।</li>
+    </ul>
+
+    <h3>🔍 Catalogue — <code>/search</code></h3>
+    <p>সব বই দেখা ও খোঁজা যায়, সাথে কোন বইয়ের কয়টা কপি খালি আছে।</p>
+    <div class="tip">💡 বই নিতে চাইলে catalogue এ বই খুঁজে লাইব্রেরিয়ানকে বললে তিনি ইস্যু করে দেবেন।</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="common">
+    <h2>৫. সবার জন্য ফিচার</h2>
+    <h3>📝 রেজিস্ট্রেশন — <code>/register</code></h3>
+    <p>নাম, ইমেইল, ফোন, পাসওয়ার্ড আর আবার পাসওয়ার্ড দিতে হয়। সার্ভার চেক করে: সব ঘর পূরণ হয়েছে কি না, ইমেইল ঠিক আছে কি না, পাসওয়ার্ড কমপক্ষে ৬ অক্ষর কি না, দুই পাসওয়ার্ড মেলে কি না, আর ইমেইল আগে ব্যবহার হয়েছে কি না। নতুন ইউজার সবসময় <span class="tag member">MEMBER</span> হয়।</p>
+
+    <h3>🔑 লগইন / লগআউট</h3>
+    <p>লগইন করলে Admin চলে যায় Admin Dashboard এ, Member চলে যায় Member Dashboard এ। ভুল পাসওয়ার্ড দিলে লাল error আসে। লগআউট করলে session মুছে যায় আর "Logged out" মেসেজ দেখায়। ৩০ মিনিট কিছু না করলে নিজে থেকেই লগআউট হয়ে যায়।</p>
+
+    <h3>🔍 সার্চ — <code>/search</code></h3>
+    <p>বইয়ের নাম, লেখক বা ISBN এর অংশ লিখে খোঁজা যায়, চাইলে ক্যাটাগরি দিয়ে ফিল্টারও করা যায়। কিছু না লিখে Search চাপলে সব বই দেখায়।</p>
+
+    <h3>👤 প্রোফাইল — <code>/profile</code></h3>
+    <p>নিজের নাম, ইমেইল, ফোন, রোল দেখা যায়। পাসওয়ার্ড বদলাতে পুরনো পাসওয়ার্ড দিতে হয়।</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="rules">
+    <h2>৬. লাইব্রেরির নিয়ম</h2>
+    <div class="table-wrap">
+    <table>
+        <tr><th>নিয়ম</th><th>মান</th><th>কোথায় লেখা (কোড)</th></tr>
+        <tr><td>একবারে কত দিনের জন্য বই</td><td>১৪ দিন</td><td><code>BorrowDAO.LOAN_DAYS</code></td></tr>
+        <tr><td>দেরির ফাইন</td><td>প্রতিদিন ৫ টাকা</td><td><code>BorrowDAO.FINE_PER_DAY</code></td></tr>
+        <tr><td>একজন সর্বোচ্চ কয়টা বই রাখতে পারে</td><td>৩টা</td><td><code>BorrowDAO.MAX_BOOKS</code></td></tr>
+    </table>
+    </div>
+    <p><b>উদাহরণ:</b> due date ছিল ১ তারিখে, ফেরত দিল ৭ তারিখে → ৬ দিন দেরি → ৬ × ৫ = <b>৩০ টাকা</b> ফাইন। সময়মতো দিলে ফাইন ০।</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="security">
+    <h2>৭. নিরাপত্তা (Security)</h2>
+    <ul>
+        <li><b>পাসওয়ার্ড কখনো সরাসরি সেভ হয় না।</b> প্রতি ইউজারের জন্য ১৬ অক্ষরের একটা random "salt" বানানো হয়, তারপর <code>SHA-256(salt + password)</code> সেভ হয় (৬৪ অক্ষরের hex)। লগইনের সময় একইভাবে hash বানিয়ে মেলানো হয়।</li>
+        <li><b>AuthFilter:</b> লগইন না করে কোনো পেজ খোলা যায় না (শুধু home, login, register, CSS আর এই গাইড পেজ খোলা)। অন্য পেজে গেলে login এ পাঠিয়ে দেয়।</li>
+        <li><b>AdminFilter:</b> <code>/admin/...</code> পেজ শুধু Admin খুলতে পারে। Member চেষ্টা করলে "Access denied" দেখায়।</li>
+        <li><b>SQL Injection থেকে সুরক্ষা:</b> সব query <code>PreparedStatement</code> দিয়ে, ইউজারের লেখা কখনো সরাসরি SQL এ জোড়া হয় না। তাই <code>' OR '1'='1</code> লিখে সার্চ করলেও কিছু আসে না।</li>
+        <li><b>XSS থেকে সুরক্ষা:</b> JSP তে সব লেখা <code>&lt;c:out&gt;</code> / <code>fn:escapeXml</code> দিয়ে দেখানো হয়, তাই কেউ <code>&lt;script&gt;</code> লিখলেও তা চলবে না।</li>
+        <li><b>JSP গুলো <code>WEB-INF/views</code> এর ভেতরে,</b> তাই ব্রাউজারে সরাসরি খোলা যায় না; সবসময় Servlet হয়ে আসতে হয়।</li>
+    </ul>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="how">
+    <h2>৮. ভেতরে কীভাবে কাজ করে (MVC)</h2>
+<pre>Browser ──► Filter (লগইন আছে? admin?) ──► Servlet (Controller)
+                                              │
+                                              ▼
+                                       DAO ──JDBC──► MySQL
+                                              │
+                                              ▼
+Browser ◄── HTML ◄── JSP (View) ◄── request.setAttribute(...)</pre>
+    <ul>
+        <li><b>Model</b> (<code>model/</code>): <code>User</code>, <code>Book</code>, <code>Category</code>, <code>Borrow</code> — শুধু ডাটা রাখার সাধারণ class।</li>
+        <li><b>DAO</b> (<code>dao/</code>): সব SQL এখানে। প্রতিটা method নিজের connection খোলে আর try-with-resources দিয়ে বন্ধ করে।</li>
+        <li><b>Servlet</b> (<code>servlet/</code>): ফর্মের ডাটা নেয়, যাচাই করে, DAO ডাকে, তারপর JSP তে পাঠায়।</li>
+        <li><b>JSP</b> (<code>WEB-INF/views/</code>): শুধু দেখায়, কোনো logic নেই।</li>
+        <li><b>Post/Redirect/Get:</b> ফর্ম submit এর পর redirect হয়, তাই refresh দিলে একই কাজ দুবার হয় না। সফল/ব্যর্থ মেসেজ session এ রাখা হয়, একবার দেখিয়ে মুছে ফেলা হয়।</li>
+    </ul>
+
+    <h3>Transaction — ইস্যু আর রিটার্ন</h3>
+    <p>বই ইস্যু করলে <b>দুইটা টেবিল</b> বদলায়: <code>borrows</code> এ নতুন row আর <code>books</code> এ কপি ১ কমে। দুটোই হতে হবে, নয়তো একটাও না। তাই:</p>
+<pre>con.setAutoCommit(false);   // transaction শুরু
+  ... UPDATE books (কপি − ১)
+  ... INSERT INTO borrows
+con.commit();               // সব ঠিক থাকলে সেভ
+// কোনো error হলে → con.rollback();  সব আগের মতো</pre>
+    <p>রিটার্নও একইভাবে: borrow কে RETURNED করা + ফাইন লেখা + কপি ১ বাড়ানো, সব এক transaction এ।</p>
+
+    <h3>ডাটাবেস টেবিল</h3>
+    <p><code>users</code> ─&lt; <code>borrows</code> &gt;─ <code>books</code> &gt;─ <code>categories</code></p>
+    <p>একজন user অনেক বই borrow করতে পারে, একটা বই অনেকবার borrow হতে পারে, একটা ক্যাটাগরিতে অনেক বই থাকে।</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="run">
+    <h2>৯. চালানোর নিয়ম</h2>
+    <p>প্রজেক্ট ফোল্ডার: <code>C:\dev\library-management-system</code></p>
+    <div class="table-wrap">
+    <table>
+        <tr><th>কাজ</th><th>কমান্ড</th></tr>
+        <tr><td>সব চালু করা (MySQL + Tomcat + ব্রাউজার)</td><td><code>run.bat</code></td></tr>
+        <tr><td>সব বন্ধ করা</td><td><code>stop.bat</code></td></tr>
+        <tr><td>কোড বদলানোর পর আবার compile + deploy</td><td><code>build.bat</code></td></tr>
+        <tr><td>ডাটাবেস আগের অবস্থায় ফেরানো</td><td><code>scripts\init-db.bat</code></td></tr>
+        <tr><td>নতুন কম্পিউটারে প্রথমবার সেটআপ</td><td><code>powershell -ExecutionPolicy Bypass -File scripts\setup-env.ps1</code></td></tr>
+    </table>
+    </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="demo">
+    <h2>১০. ডেমো / ভাইভাতে দেখানোর ধাপ</h2>
+    <ol>
+        <li><code>fatema@student.com</code> দিয়ে লগইন → "deactivated" error (বন্ধ অ্যাকাউন্ট)।</li>
+        <li><code>rahim@student.com</code> দিয়ে লগইন → Dashboard এ ২টা বই, ফাইন দেখুন → My Books এ লাল overdue row।</li>
+        <li>Rahim হয়ে <code>/library/admin/books</code> খোলার চেষ্টা → "Access denied"।</li>
+        <li>লগআউট → <code>admin@library.com</code> দিয়ে লগইন → Dashboard এর ৬টা কার্ড।</li>
+        <li>Books → নতুন বই যোগ → Edit → Search এ খুঁজুন → Delete।</li>
+        <li>Borrows → Issue a book → Rahim কে একটা বই দিন (এখন ৩টা) → আরেকটা দিতে গেলে "limit is 3" error।</li>
+        <li>Borrows → Rahim এর overdue বই Return → "Fine: 30.0 BDT" মেসেজ।</li>
+        <li>Members → কাউকে Deactivate / Activate।</li>
+        <li>Search এ <code>' OR '1'='1</code> লিখে দেখান → ০টা ফলাফল (SQL injection কাজ করে না)।</li>
+        <li>শেষে <code>scripts\init-db.bat</code> দিয়ে ডাটাবেস আবার আগের মতো করুন।</li>
+    </ol>
+    <p><a class="btn" href="/library/login">অ্যাপে লগইন করুন →</a></p>
+</section>
+
+</main>
+<footer>Library Management System · Java + JSP + Servlet + JDBC + MySQL</footer>
+</body>
+</html>

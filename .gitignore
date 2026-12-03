@@ -1,0 +1,7 @@
+# compiled output (build.bat creates it again)
+web/WEB-INF/classes/
+sources.txt
+# IDE files
+.idea/
+*.iml
+.vscode/
